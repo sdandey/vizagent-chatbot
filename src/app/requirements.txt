@@ -1,0 +1,13 @@
+chainlit==2.7.2
+databricks-sdk==0.65.0
+sqlalchemy==2.0.43
+openai==1.106.1
+python-dotenv==1.1.1
+psycopg[binary]==3.2.9
+greenlet==3.2.4
+pandas==2.3.2
+pydantic==2.11.7
+pydantic-settings==2.10.1
+httpx==0.27.0
+plotly==5.24.1
+tabulate==0.9.0

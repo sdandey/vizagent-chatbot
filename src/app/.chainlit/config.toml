@@ -1,0 +1,104 @@
+[project]
+# Enable HTML rendering for rich content
+enable_html = true
+
+# List of environment variables to be provided by each user to use the app
+user_env = []
+
+# Duration (in seconds) during which the session is saved when the connection is lost
+session_timeout = 3600
+
+# Duration (in seconds) of the user session expiry (55 min to match OBO token lifetime)
+user_session_timeout = 3300
+
+# Enable third parties caching (e.g., LangChain cache)
+cache = false
+
+# Whether to persist user environment variables (API keys) to the database
+persist_user_env = false
+
+# Whether to mask user environment variables (API keys) in the UI
+mask_user_env = false
+
+# Authorized origins
+allow_origins = ["*"]
+
+# Storage configuration for uploaded files
+[project.storage]
+# Use local storage for development (files stored in .chainlit/storage)
+provider = "local"
+
+[features]
+# Process and display HTML in messages (enabled for collapsible sections)
+unsafe_allow_html = true
+
+# Process and display mathematical expressions
+latex = false
+
+# Autoscroll new user messages at the top of the window
+user_message_autoscroll = true
+
+# Automatically tag threads with the current chat profile
+auto_tag_thread = true
+
+# Allow users to edit their own messages
+edit_message = true
+
+# Enable chat history persistence (required for sidebar)
+persist_chat_history = true
+
+# Enable thread management (required for sidebar)
+enable_thread_management = true
+
+# File upload for data analysis (restricted to common data formats)
+[features.spontaneous_file_upload]
+    enabled = true
+    # Accept common data file formats for BI analysis
+    accept = [
+        "text/csv",
+        "application/vnd.ms-excel",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/json",
+        "text/plain"
+    ]
+    max_files = 5
+    max_size_mb = 1024
+
+[UI]
+# Name of the assistant
+name = "Omnia Analyze AI"
+
+# Default theme
+default_theme = "light"
+
+# Use wide layout for better data visualization space
+layout = "wide"
+
+# Sidebar configuration
+default_sidebar_state = "open"
+show_sidebar = true
+
+# Chain of Thought display mode (hidden for cleaner data analysis UX)
+cot = "hidden"
+
+# Custom branding
+custom_css = "public/css/custom-branding.css"
+
+# Logo and branding
+logo_file_url = "public/images/logo.svg"
+login_page_image = "public/images/logo.svg"
+
+# Enable markdown and HTML rendering
+enable_markdown = true
+enable_html = true
+
+# Modern alert style (rounded, transparent)
+alert_style = "modern"
+
+# Hide "LLM can make mistakes" disclaimer
+hide_cot = false
+show_readme_as_default = false
+
+[meta]
+generated_by = "2.7.2"
+description = "AI-powered data analysis and visualization assistant for Omnia engagements"

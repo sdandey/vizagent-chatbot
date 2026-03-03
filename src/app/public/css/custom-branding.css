@@ -1,0 +1,668 @@
+/* ======================================================
+   Professional AI Assistant UI theme (light & clean)
+   ====================================================== */
+
+/* Typeface */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   THEME TOKENS
+   ======================================== */
+
+:root {
+  /* Core palette */
+  --primary-blue: #2563eb;    /* primary blue for actions */
+  --hover-blue: #1d4ed8;      /* darker blue for hover */
+  --light-blue: #dbeafe;      /* light blue backgrounds */
+  --text-dark: #1f2937;       /* body text */
+  --text-muted: #6b7280;      /* secondary text */
+  --border-gray: #d1d5db;     /* borders */
+  --surface: #ffffff;         /* cards / content */
+  --bg: #f9fafb;              /* app background */
+  --focus: #3b82f6;           /* focus ring */
+
+  /* Radii & shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 24px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+
+  /* Spacing */
+  --gap: 16px;
+}
+
+/* ========================================
+   GLOBAL RESET
+   ======================================== */
+
+* {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 400;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text-dark);
+}
+
+/* Hide/speed up loading splash screen */
+#splash-screen,
+[id*="splash"],
+[class*="splash"],
+.loading-screen {
+  animation-duration: 0.3s !important;
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* ========================================
+   HEADER — clean, professional bar
+   ======================================== */
+
+[data-testid="header"] {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border-gray) !important;
+  box-shadow: var(--shadow-sm) !important;
+  height: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 24px !important;
+}
+
+[data-testid="header"] > * {
+  color: var(--text-dark);
+}
+
+/* ========================================
+   SIDEBAR — light, clean sidebar
+   ======================================== */
+
+[data-testid="sidebar"] {
+  background: var(--surface) !important;
+  border-right: 1px solid var(--border-gray) !important;
+}
+
+[data-testid="sidebar"] [data-testid="sidebar-header"] {
+  background: transparent !important;
+  color: var(--text-dark) !important;
+  border-bottom: 1px solid var(--border-gray) !important;
+  padding: 20px !important;
+  text-align: left;
+  font-weight: 600;
+}
+
+[data-testid="sidebar"] [role="button"],
+[data-testid="sidebar"] button {
+  background: transparent !important;
+  color: var(--text-dark) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-sm) !important;
+  margin: 6px 12px !important;
+  padding: 10px 12px !important;
+  font-weight: 500 !important;
+  transition: background 150ms ease !important;
+}
+
+[data-testid="sidebar"] [role="button"]:hover,
+[data-testid="sidebar"] button:hover {
+  background: var(--bg) !important;
+  color: var(--text-dark) !important;
+  border-color: var(--border-gray) !important;
+}
+
+/* ========================================
+   MESSAGES — clean cards
+   ======================================== */
+
+[data-testid="message"] {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--border-gray) !important;
+  margin: 16px 0 !important;
+  padding: 16px 20px !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* User message */
+[data-testid="message"][data-testid="user-message"] {
+  background: var(--light-blue) !important;
+  color: var(--text-dark) !important;
+  border: 1px solid var(--primary-blue) !important;
+}
+
+/* Assistant message */
+[data-testid="message"][data-testid="assistant-message"] {
+  background: var(--surface) !important;
+  color: var(--text-dark) !important;
+  border-color: var(--border-gray) !important;
+}
+
+/* Message author */
+[data-testid="message"] [data-testid="message-author"] {
+  font-weight: 600 !important;
+  color: var(--text-dark) !important;
+  margin-bottom: 8px !important;
+}
+
+/* Code blocks inside messages */
+[data-testid="message"] pre,
+[data-testid="message"] code {
+  background: var(--bg) !important;
+  border: 1px solid var(--border-gray) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.6em 0.8em !important;
+}
+
+/* Tables inside messages */
+[data-testid="message"] table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid var(--border-gray) !important;
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden !important;
+}
+[data-testid="message"] th,
+[data-testid="message"] td {
+  border-bottom: 1px solid var(--border-gray) !important;
+  padding: 10px 12px !important;
+}
+[data-testid="message"] tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+/* ========================================
+   INPUT — clean input area
+   ======================================== */
+
+/* Input area wrapper - remove blue background */
+#root > div,
+body > div,
+main {
+  background: var(--bg) !important;
+}
+
+/* Force remove any blue/accent backgrounds - most aggressive */
+div[class*="bg-accent"],
+div[class*="accent"],
+section[class*="accent"],
+div[style*="background"],
+*[class*="accent"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Override Tailwind bg-accent class specifically */
+.bg-accent,
+.bg-accent-50,
+.bg-accent-100 {
+  background-color: transparent !important;
+}
+
+/* Message composer - the rounded input box */
+#message-composer,
+div[id*="message-composer"],
+div.bg-accent,
+div.rounded-3xl {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-gray) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 6px rgba(0,0,0,0.07) !important;
+}
+
+/* Container around message composer */
+div.flex.flex-col.mx-auto.w-full {
+  background: transparent !important;
+}
+
+/* Bottom chat area - force no blue background */
+[class*="bottom"],
+[class*="input-area"],
+[class*="InputArea"],
+div[class*="composer"],
+section[class*="composer"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Specific fix for input wrapper area */
+div[id*="input"],
+div[class*="inputArea"],
+div[class*="InputArea"],
+section[role="complementary"] {
+  background: transparent !important;
+}
+
+[data-testid="input-container"],
+#cl-chatbot-input,
+.cl-input-container,
+form[class*="input"] {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-gray) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 6px rgba(0,0,0,0.07) !important;
+  margin: 20px auto !important;
+  padding: 8px !important;
+  display: flex !important;
+  gap: 8px !important;
+  max-width: 100% !important;
+}
+
+[data-testid="input-container"] input,
+[data-testid="input-container"] textarea,
+#cl-chatbot-input input,
+#cl-chatbot-input textarea,
+.cl-input-container input,
+.cl-input-container textarea,
+input[placeholder*="message"],
+textarea[placeholder*="message"] {
+  background: var(--surface) !important;
+  color: var(--text-dark) !important;
+  border: none !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  padding: 12px 14px !important;
+  outline: none !important;
+  width: 100% !important;
+}
+
+[data-testid="input-container"] input::placeholder,
+[data-testid="input-container"] textarea::placeholder,
+input[placeholder*="message"]::placeholder,
+textarea[placeholder*="message"]::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+[data-testid="input-container"] input:focus,
+[data-testid="input-container"] textarea:focus,
+input[placeholder*="message"]:focus,
+textarea[placeholder*="message"]:focus {
+  box-shadow: none !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Send button */
+[data-testid="input-container"] button {
+  background: var(--primary-blue) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--primary-blue) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 16px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  transition: background 150ms ease !important;
+}
+
+[data-testid="input-container"] button:hover {
+  background: var(--hover-blue) !important;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+  border-radius: 6px;
+}
+
+/* Hide "LLM can make mistakes" disclaimer and watermark */
+.watermark,
+.watermark *,
+footer,
+footer *,
+[class*="footer"],
+[class*="Footer"],
+[id*="footer"],
+[id*="Footer"],
+div[class*="disclaimer"],
+div[class*="Disclaimer"],
+p[class*="disclaimer"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+}
+
+/* ========================================
+   CHAT STARTERS — pill-style buttons
+   ======================================== */
+
+/* Container for starters */
+[data-testid="starters-container"],
+.starters-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+  justify-content: center;
+}
+
+/* Individual starter buttons - pill style */
+[data-testid="starter-button"],
+.starter-button,
+button[class*="starter"] {
+  background: var(--surface) !important;
+  color: var(--primary-blue) !important;
+  border: 1.5px solid var(--primary-blue) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 10px 20px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  transition: all 150ms ease !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+button[class*="starter"]:hover,
+[data-testid="starter-button"]:hover {
+  background: var(--primary-blue) !important;
+  color: white !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* ========================================
+   ANIMATIONS — subtle, smooth
+   ======================================== */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[data-testid="message"] {
+  animation: fadeInUp 180ms ease;
+}
+
+/* ========================================
+   WIDE LAYOUT OPTIMIZATIONS
+   ======================================== */
+
+/* Optimize chat container for wide layout mode */
+.wide-layout [data-testid="chat-container"],
+[data-layout="wide"] [data-testid="chat-container"] {
+  max-width: 100% !important;
+  padding: 0 32px !important;
+}
+
+/* Better spacing for wide layout messages */
+.wide-layout [data-testid="message"],
+[data-layout="wide"] [data-testid="message"] {
+  max-width: 1400px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Optimize data tables for wide layout */
+.wide-layout table,
+[data-layout="wide"] table {
+  width: 100% !important;
+  table-layout: auto !important;
+}
+
+/* Better iframe sizing for visualizations in wide mode */
+.wide-layout iframe,
+[data-layout="wide"] iframe {
+  max-width: 100% !important;
+  min-height: 600px !important;
+}
+
+/* ========================================
+   DATA VISUALIZATION CONTAINERS
+   ======================================== */
+
+/* Optimize iframe containers for data visualizations */
+iframe {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+  background: var(--surface) !important;
+}
+
+/* Ensure tables have good spacing and readability */
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 16px 0 !important;
+}
+
+table th {
+  background: var(--bg) !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  padding: 12px 16px !important;
+  border-bottom: 2px solid var(--border-gray) !important;
+}
+
+table td {
+  padding: 10px 16px !important;
+  border-bottom: 1px solid var(--border-gray) !important;
+}
+
+table tr:last-child td {
+  border-bottom: none !important;
+}
+
+table tr:hover {
+  background: var(--bg) !important;
+}
+
+/* ========================================
+   SKELETON LOADING STATES
+   ======================================== */
+
+/* Shimmer animation for loading placeholders */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Base skeleton element */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg) 0%,
+    var(--border-gray) 50%,
+    var(--bg) 100%
+  ) !important;
+  background-size: 1000px 100% !important;
+  animation: shimmer 2s infinite linear !important;
+  border-radius: 4px !important;
+  opacity: 0.7 !important;
+}
+
+/* Skeleton variants for different content types */
+.skeleton-text {
+  height: 16px;
+  margin: 8px 0;
+  border-radius: 4px;
+}
+
+.skeleton-heading {
+  height: 28px;
+  width: 60%;
+  margin: 12px 0;
+  border-radius: 6px;
+}
+
+.skeleton-table {
+  height: 400px;
+  margin: 16px 0;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-card {
+  height: 120px;
+  margin: 12px 0;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-button {
+  height: 40px;
+  width: 120px;
+  border-radius: var(--radius-pill);
+}
+
+/* Skeleton for data rows */
+.skeleton-row {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.skeleton-row .skeleton {
+  flex: 1;
+  height: 20px;
+}
+
+/* ========================================
+   MICRO-INTERACTIONS
+   ======================================== */
+
+/* Button press effect */
+button:active,
+[role="button"]:active {
+  transform: scale(0.98) !important;
+  transition: transform 100ms ease !important;
+}
+
+/* Card hover effect */
+.card:hover,
+[class*="card"]:hover,
+div[style*="border-radius"]:hover {
+  box-shadow: var(--shadow-lg) !important;
+  transform: translateY(-2px) !important;
+  transition: all 200ms ease !important;
+}
+
+/* Smooth transitions for interactive elements */
+button,
+[role="button"],
+a,
+input,
+textarea,
+select {
+  transition: all 150ms ease !important;
+}
+
+/* Focus pulse animation */
+@keyframes focusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  }
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  animation: focusPulse 2s infinite !important;
+}
+
+/* Hover lift for clickable items */
+[data-testid="starter"] button:hover,
+.action-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Smooth opacity transitions */
+.fade-in {
+  animation: fadeIn 300ms ease !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading spinner enhancement */
+.spinner,
+[class*="spinner"],
+.loading {
+  animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success/Error state animations */
+.success-pulse {
+  animation: successPulse 600ms ease !important;
+}
+
+@keyframes successPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+  [data-testid="message"] {
+    margin-left: 8px !important;
+    margin-right: 8px !important;
+  }
+
+  [data-testid="starters-container"],
+  .starters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button[class*="starter"] {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   FINAL OVERRIDES - Remove all accent colors
+   ======================================== */
+
+/* Target the specific wrapper divs around input area */
+div.w-full.max-w-screen-md,
+div[class*="w-full"][class*="max-w"],
+section.w-full {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Ensure main background areas stay correct */
+#root,
+main,
+body {
+  background: var(--bg) !important;
+}

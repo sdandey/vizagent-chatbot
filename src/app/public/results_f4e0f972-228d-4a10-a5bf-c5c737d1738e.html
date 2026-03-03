@@ -1,0 +1,186 @@
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AG Grid CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community@31/styles/ag-grid.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community@31/styles/ag-theme-quartz.css">
+
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@11.0.0/marked.min.js"></script>
+
+    <style>
+        .results-container-991aa680 {
+            margin: 20px 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .nav-tabs .nav-link {
+            color: #495057;
+            font-weight: 500;
+        }
+        .nav-tabs .nav-link.active {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+        .tab-content {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 0.375rem 0.375rem;
+            padding: 1.5rem;
+        }
+        .summary-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #212529;
+        }
+    </style>
+
+    <div class="results-container-991aa680">
+        <!-- Header with Risk Badge -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">🎯 Analysis Results</h4>
+            <span class="badge bg-success fs-6">🟢 LOW RISK</span>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <ul class="nav nav-tabs" id="resultsTabs-991aa680" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="summary-tab-991aa680" data-bs-toggle="tab"
+                        data-bs-target="#summary-991aa680" type="button" role="tab">
+                    📄 Summary
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="data-tab-991aa680" data-bs-toggle="tab"
+                        data-bs-target="#data-991aa680" type="button" role="tab">
+                    🗃️ Data Table (2 rows)
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sql-tab-991aa680" data-bs-toggle="tab"
+                        data-bs-target="#sql-991aa680" type="button" role="tab">
+                    🔍 SQL Queries (1)
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="viz-tab-991aa680" data-bs-toggle="tab"
+                        data-bs-target="#viz-991aa680" type="button" role="tab">
+                    📊 Visualization
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="resultsTabContent-991aa680">
+            <!-- Summary Tab -->
+            <div class="tab-pane fade show active" id="summary-991aa680" role="tabpanel">
+                <div class="summary-content" id="summary-content-991aa680">
+                    <!-- Markdown will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Data Table Tab -->
+            <div class="tab-pane fade" id="data-991aa680" role="tabpanel">
+                <div id="dataGrid-991aa680" class="ag-theme-quartz" style="height: 500px; width: 100%;"></div>
+            </div>
+
+            <!-- SQL Tab -->
+            <div class="tab-pane fade" id="sql-991aa680" role="tabpanel">
+                
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="text-secondary mb-0">Query 1:</h6>
+                    <button class="btn btn-sm btn-outline-primary"
+                            onclick="copyToClipboard_991aa680_1()"
+                            id="copy-btn-991aa680-1">
+                        📋 Copy SQL
+                    </button>
+                </div>
+                <pre class="bg-light p-3 rounded border" id="sql-query-991aa680-1"><code class="text-dark">SELECT * FROM read_files('/Volumes/cortex_dev_catalog/0000_ram/omniaje/local_user_localhost/fiscal_calender_11.csv', format => 'csv', header => 'true', inferColumnTypes => 'true') WHERE `fiscal_period` = 5</code></pre>
+            </div>
+            
+            </div>
+
+            <!-- Visualization Tab -->
+            <div class="tab-pane fade" id="viz-991aa680" role="tabpanel">
+                <div class="text-center">
+                    <p class="text-muted">No visualization available.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AG Grid JS -->
+    <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@31/dist/ag-grid-community.min.js"></script>
+
+    <script>
+        // Render markdown in summary tab
+        const summaryMarkdown = "### Analysis Scope\n\nThe audit focused on data extracted from a CSV file containing fiscal calendar information. The dataset was filtered to include only records where the `fiscal_period` equals 5. The retrieved data consisted of two records, each representing fiscal period 5 for different fiscal years (2022 and 2023). Key columns analyzed included `fiscal_year`, `fiscal_period`, `fiscal_quarter`, `fiscal_period_start`, and `fiscal_period_end`. No aggregations or transformations were performed, and the dataset was reviewed in its raw form.\n\n### Detailed Observations\n\n1. **Fiscal Year Distribution**:  \n   - Two distinct fiscal years were identified: 2022 and 2023.  \n   - Both records correspond to fiscal period 5, which aligns with the audit scope.\n\n2. **Fiscal Quarter Consistency**:  \n   - Both records are associated with fiscal quarter 2, indicating consistency in quarter assignment for fiscal period 5 across years.\n\n3. **Date Range Analysis**:  \n   - Fiscal period start dates are identical across both records: May 1st (formatted as \"5/1/2022\" and \"5/1/2023\").  \n   - Fiscal period end dates are consistent as well: May 31st (formatted as \"2022-05-31\" and \"2023-05-31\").  \n\n4. **Missing Data**:  \n   - The `import_date` field is null for both records, suggesting either incomplete data entry or a non-applicable field for this dataset.  \n   - The `_rescued_data` column is also null, indicating no additional data was recovered during the import process.\n\n5. **Categorical Identifier**:  \n   - The `fiscal_year_identifier` column differentiates the records as \"Prior Period 1\" for 2022 and \"Current Period\" for 2023. This provides clarity on the temporal context of each record.\n\n6. **Record Count**:  \n   - Only two records were retrieved, which may limit the ability to identify broader trends or anomalies within fiscal period 5.\n\n### Risk Assessment\n\nThe audit identified **low risk** in terms of data consistency and completeness for the analyzed fields. However, the null values in `import_date` and `_rescued_data` may warrant further investigation to ensure data integrity. Additionally, the limited record count restricts the scope of analysis, which could pose a risk if broader trends are required for decision-making.\n\n### Next Steps\n\n1. **Investigate Null Fields**:  \n   - Review the source data or import process to determine why `import_date` and `_rescued_data` are null. Confirm whether these fields are expected to be populated or if they are non-critical.\n\n2. **Expand Dataset Scope**:  \n   - Retrieve additional records across other fiscal periods and years to enable a more comprehensive analysis and visualization. This will help identify trends and anomalies beyond fiscal period 5.";
+        const summaryContent = document.getElementById('summary-content-991aa680');
+        summaryContent.innerHTML = marked.parse(summaryMarkdown);
+
+        // Initialize AG Grid when data tab is shown
+        document.getElementById('data-tab-991aa680').addEventListener('shown.bs.tab', function (e) {
+            const gridDiv = document.querySelector('#dataGrid-991aa680');
+
+            // Only initialize once
+            if (!gridDiv.classList.contains('ag-initialized')) {
+                const gridOptions = {
+                    columnDefs: [{"field": "fiscal_period", "sortable": true, "filter": true, "resizable": true, "flex": 1}, {"field": "import_date", "sortable": true, "filter": true, "resizable": true, "flex": 1}, {"field": "fiscal_year_identifier", "sortable": true, "filter": true, "resizable": true, "flex": 1}, {"field": "fiscal_year", "sortable": true, "filter": true, "resizable": true, "flex": 1}, {"field": "fiscal_quarter", "sortable": true, "filter": true, "resizable": true, "flex": 1}, {"field": "fiscal_period_end", "sortable": true, "filter": true, "resizable": true, "flex": 1}, {"field": "fiscal_period_start", "sortable": true, "filter": true, "resizable": true, "flex": 1}, {"field": "_rescued_data", "sortable": true, "filter": true, "resizable": true, "flex": 1}],
+                    rowData: [{"fiscal_period": 5, "import_date": "null", "fiscal_year_identifier": "Prior Period 1", "fiscal_year": 2022, "fiscal_quarter": 2, "fiscal_period_end": "2022-05-31", "fiscal_period_start": "5/1/2022", "_rescued_data": null}, {"fiscal_period": 5, "import_date": "null", "fiscal_year_identifier": "Current Period", "fiscal_year": 2023, "fiscal_quarter": 2, "fiscal_period_end": "2023-05-31", "fiscal_period_start": "5/1/2023", "_rescued_data": null}],
+                    defaultColDef: {
+                        sortable: true,
+                        filter: true,
+                        resizable: true
+                    },
+                    pagination: true,
+                    paginationPageSize: 20,
+                    domLayout: 'normal'
+                };
+
+                agGrid.createGrid(gridDiv, gridOptions);
+                gridDiv.classList.add('ag-initialized');
+            }
+        });
+
+        // Copy to clipboard functions for SQL queries
+        
+        function copyToClipboard_991aa680_1() {
+            const queryElement = document.getElementById('sql-query-991aa680-1');
+            const button = document.getElementById('copy-btn-991aa680-1');
+            const queryText = queryElement.textContent;
+
+            navigator.clipboard.writeText(queryText).then(function() {
+                // Show success feedback
+                const originalText = button.innerHTML;
+                button.innerHTML = '✓ Copied!';
+                button.classList.remove('btn-outline-primary');
+                button.classList.add('btn-success');
+
+                // Reset after 2 seconds
+                setTimeout(function() {
+                    button.innerHTML = originalText;
+                    button.classList.remove('btn-success');
+                    button.classList.add('btn-outline-primary');
+                }, 2000);
+            }).catch(function(err) {
+                // Show error feedback
+                const originalText = button.innerHTML;
+                button.innerHTML = '✗ Failed';
+                button.classList.remove('btn-outline-primary');
+                button.classList.add('btn-danger');
+
+                setTimeout(function() {
+                    button.innerHTML = originalText;
+                    button.classList.remove('btn-danger');
+                    button.classList.add('btn-outline-primary');
+                }, 2000);
+            });
+        }
+        
+    </script>
+    

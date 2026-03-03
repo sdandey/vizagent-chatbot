@@ -1,0 +1,157 @@
+# This is a Databricks asset bundle definition for omnia-analyze-ai.
+# The Databricks extension requires databricks.yml configuration file.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+
+bundle:
+  name: omnia-analyze-ai
+
+# Variables for environment-specific configuration
+variables:
+  
+  app_name:
+    description: "App name"
+    default: "omnia-analyze-ai"
+
+  lakebase_instance_name:
+    description: "Database instance name"
+    default: "omnia-analyze-ai-chat-session"
+
+  model_endpoint_name:
+    description: "Databricks model serving endpoint name"
+    default: "mas-1a0aee60-endpoint"
+  
+  # Catalog configuration
+  lakebase_database_name:
+    description: "Database name for database resources"
+    default: "databricks_postgres"
+  
+  synced_catalog_name:
+    description: "Catalog name for database resources"
+    default: "omnia_analyze_ai_chat_sessions"
+
+  # Volumes configuration for file uploads
+  volumes_catalog:
+    description: "Catalog name for user file uploads"
+    default: "cortex_dev_catalog"
+
+  volumes_schema:
+    description: "Schema name for user file uploads"
+    default: "0000_ram"
+
+  volumes_name:
+    description: "Volume name for user file uploads"
+    default: "omniaje"
+
+  user_name:
+    description: "User name for permissions"
+    default: "ram.tadimalla@databricks.com"
+
+sync:
+  include:
+    - src/app/**
+  exclude:
+    # Environment & temporary files
+    - src/app/.env
+    - src/app/.files/**
+    - src/app/public/results_*.html  # Runtime-generated HTML
+
+    # Documentation
+    - "*.md"
+
+    # Root-level utility scripts (not part of app)
+    - "*.py" # Exclude root-level scripts
+    - "!src/app/**/*.py" # But include app source code
+    - test_*.py
+    - check_*.py
+    - deploy_*.py
+    - create_*.py
+    - download_*.py
+    - get_*.py
+    - list_*.py
+    - monitor_*.py
+    - preflight_*.py
+    - restart_*.py
+    - setup_*.py
+    - sync_*.py
+    - trigger_*.py
+    - update_*.py
+    - verify_*.py
+    - full_*.py
+    - start_*.bat
+    - nul
+    - "# Databricks notebook source.py"
+    - 01_agent.py  
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-270181971930646.6.azuredatabricks.net
+
+    resources:
+      # jobs:
+      #   setup_lakebase:
+      #     name: "setup-lakebase-dev"
+      #     description: "Setup Lakebase PostgreSQL database and tables for development"
+      #     tasks:
+      #       - task_key: "setup_database"
+      #         notebook_task:
+      #           notebook_path: "./src/scripts/setup_chainlit_lakebase.ipynb"
+      #         environment_key: "default"
+      #     environments:
+      #       - environment_key: "default"
+      #         spec:
+      #           environment_version: "4"
+      #           dependencies:
+      #             - sqlalchemy==2.0.43
+      #             - psycopg[binary]==3.2.9
+      #             - databricks-sdk==0.65.0
+      #     parameters:
+      #       - name: instance_name
+      #         default: ${var.lakebase_instance_name}
+      #       - name: database
+      #         default: ${var.lakebase_database_name}
+      #       - name: app_name
+      #         default: ${var.app_name}
+      #       - name: port
+      #         default: "5432"
+      #     permissions:
+      #       - level: "CAN_MANAGE"
+      #         user_name: ${var.user_name}
+
+      # database_instances:
+      #   lakebase_postgres:
+      #     name: ${var.lakebase_instance_name}
+      #     capacity: "CU_1"
+
+      # volumes:
+      #   user_uploads:
+      #     catalog_name: ${var.volumes_catalog}
+      #     schema_name: ${var.volumes_schema}
+      #     name: ${var.volumes_name}
+      #     volume_type: MANAGED
+      #     comment: "Volume for user-uploaded files (CSV, Excel, JSON, etc.)"
+
+      apps:
+        omnia-analyze-ai:
+          name: ${var.app_name}
+          description: "Omnia Analyze AI - AI-powered Analytics Assistant"
+          # resources:
+          #     - name: agent-endpoint
+          #       serving_endpoint:
+          #         name: ${var.model_endpoint_name}
+          #         permission: "CAN_QUERY"
+          #     - database:
+          #         database_name: ${var.lakebase_database_name}
+          #         instance_name: ${var.lakebase_instance_name}
+          #         permission: CAN_CONNECT_AND_CREATE
+          #       name: database
+          # Enable OBO authentication - app uses user's permissions instead of service principal
+          # files.files: For managing files and directories in Volumes
+          # serving.serving-endpoints: For accessing Foundation Model serving endpoints
+          user_api_scopes: ["files.files", "serving.serving-endpoints"]
+          source_code_path: ./src/app
+          # permissions:
+          #   - level: "CAN_USE"
+          #     user_name: ${var.user_name}

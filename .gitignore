@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.env
+.venv/
+venv/
+env/
+ENV/
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# Project specific
+.databricks
+/backup
+.cursorignore
+.cursorindexingignore
+
+# Logs & Cache
+*.log
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.coverage
+htmlcov/
+.coverage.*
+
+# Chainlit - keep config.toml, ignore runtime data
+.chainlit/storage/
+.chainlit/translations/*
+!.chainlit/config.toml
+
+# Public - keep assets, ignore generated HTML reports
+/public/results_*.html
+!/public/css/
+!/public/images/
+!/public/favicon.ico
+!/public/theme.json
+
+# Development & Testing Files
+test_*.py
+check_*.py
+deploy_*.py
+*_deploy.py
+sync_*.py
+.env.local
+start_local.bat
+.claude/
+
+# Temporary files
+nul
